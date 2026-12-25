@@ -2,44 +2,129 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <title>我的第一个网站</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>解压小游戏 - 打沙袋</title>
   <style>
-    body { font-family: Arial, sans-serif; text-align: center; padding: 40px; }
-    button { font-size: 18px; padding: 10px 20px; cursor: pointer; }
-    button:disabled { cursor: not-allowed; opacity: 0.6; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(160deg, #1b1f3a, #2d1b3a);
+      color: #fff;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    h1 { font-size: 24px; margin: 0 0 6px; font-weight: 600; }
+    .counter {
+      font-size: 52px;
+      font-weight: 800;
+      color: #ffd166;
+      text-shadow: 0 0 20px rgba(255,209,102,.5);
+      margin: 8px 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .counter small { font-size: 14px; color: #aaa; font-weight: 400; display: block; }
+    .stage {
+      width: 220px;
+      height: 300px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      margin: 6px 0;
+    }
+    .bag-wrap {
+      transform-origin: 50% 0%;
+    }
+    .bag-wrap.hit {
+      animation: swing .35s ease-out;
+    }
+    @keyframes swing {
+      0%   { transform: rotate(0deg); }
+      25%  { transform: rotate(12deg) scale(1.04); }
+      50%  { transform: rotate(-9deg); }
+      75%  { transform: rotate(5deg); }
+      100% { transform: rotate(0deg); }
+    }
+    .punch-btn {
+      font-size: 22px;
+      font-weight: 700;
+      padding: 16px 56px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff6b6b, #ff4757);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 8px 0 #c0392b, 0 12px 24px rgba(0,0,0,.4);
+      transition: transform .06s, box-shadow .06s;
+    }
+    .punch-btn:active {
+      transform: translateY(6px);
+      box-shadow: 0 2px 0 #c0392b, 0 4px 10px rgba(0,0,0,.4);
+    }
+    .tip { color: #888; font-size: 13px; margin-top: 18px; }
   </style>
 </head>
 <body>
-  <h1>上线成功！</h1>
-  <p>欢迎郭子光临~</p>
-  <p>点赞人数：<span id="count">0</span></p>
-  <button id="likeBtn">👍 点赞</button>
+  <h1>🥊 打沙袋解压</h1>
+
+  <div class="counter">
+    <span id="count">0</span>
+    <small>已出拳次数</small>
+  </div>
+
+  <div class="stage">
+    <div class="bag-wrap" id="bag">
+      <!-- 沙袋图片（内联 SVG，不依赖外部文件） -->
+      <svg width="150" height="260" viewBox="0 0 150 260" xmlns="http://www.w3.org/2000/svg">
+        <!-- 吊绳 -->
+        <line x1="75" y1="0" x2="60" y2="45" stroke="#8d6e63" stroke-width="5" stroke-linecap="round"/>
+        <line x1="75" y1="0" x2="90" y2="45" stroke="#8d6e63" stroke-width="5" stroke-linecap="round"/>
+        <!-- 顶部挂环 -->
+        <ellipse cx="75" cy="8" rx="12" ry="6" fill="none" stroke="#b0bec5" stroke-width="4"/>
+        <!-- 沙袋主体渐变 -->
+        <defs>
+          <linearGradient id="bagGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#8e2a2a"/>
+            <stop offset="40%" stop-color="#d13b3b"/>
+            <stop offset="70%" stop-color="#e05a5a"/>
+            <stop offset="100%" stop-color="#7a1f1f"/>
+          </linearGradient>
+        </defs>
+        <rect x="35" y="45" width="80" height="190" rx="28" fill="url(#bagGrad)"/>
+        <!-- 上下缝线 -->
+        <path d="M35 75 Q75 90 115 75" stroke="#5e1717" stroke-width="4" fill="none" opacity=".6"/>
+        <path d="M35 205 Q75 220 115 205" stroke="#5e1717" stroke-width="4" fill="none" opacity=".6"/>
+        <!-- 中间缠带 -->
+        <rect x="33" y="110" width="84" height="22" fill="#2f3542" opacity=".85"/>
+        <rect x="33" y="145" width="84" height="22" fill="#2f3542" opacity=".85"/>
+        <!-- 高光 -->
+        <rect x="48" y="55" width="10" height="160" rx="5" fill="#fff" opacity=".15"/>
+      </svg>
+    </div>
+  </div>
+
+  <button class="punch-btn" id="punchBtn">👊 打一拳</button>
+  <p class="tip">页面不刷新，可以一直点，次数会一直累加</p>
 
   <script>
+    let count = 0;
     const countEl = document.getElementById('count');
-    const btn = document.getElementById('likeBtn');
-
-    const COUNT_KEY = 'like_count';
-    const LIKED_KEY = 'liked_this_site';
-
-    let count = Number(localStorage.getItem(COUNT_KEY) || 0);
-    countEl.textContent = count;
-
-    if (localStorage.getItem(LIKED_KEY)) {
-      btn.disabled = true;
-      btn.textContent = '已点赞';
-    }
+    const bag = document.getElementById('bag');
+    const btn = document.getElementById('punchBtn');
 
     btn.addEventListener('click', () => {
-      if (localStorage.getItem(LIKED_KEY)) return;
-
       count++;
-      localStorage.setItem(COUNT_KEY, String(count));
-      localStorage.setItem(LIKED_KEY, '1');
-
       countEl.textContent = count;
-      btn.disabled = true;
-      btn.textContent = '已点赞';
+
+      // 重新触发晃动动画
+      bag.classList.remove('hit');
+      void bag.offsetWidth; // 强制浏览器重排，让动画能立即重播
+      bag.classList.add('hit');
     });
   </script>
 </body>
