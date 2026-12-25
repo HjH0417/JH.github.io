@@ -119,7 +119,191 @@
   <div class="stage">
     <div class="bag-wrap" id="bag">
       <!-- 你的照片：文件名按实际改 -->
-      <img class="photo" src="./my-photo.jpg" alt="我的照片">
+      <img class="photo" src=".<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>圣诞快乐 - 打沙袋解压</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(160deg, #1b1f3a, #2d1b3a);
+      color: #fff;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      overflow: hidden;               /* 掉落树不出现滚动条 */
+    }
+    h1 {
+      font-size: 26px;
+      margin: 0 0 6px;
+      font-weight: 700;
+      color: #ffe8a3;
+      text-shadow: 0 0 18px rgba(255, 209, 102, .55);
+      letter-spacing: 2px;
+    }
+    .counter {
+      font-size: 52px;
+      font-weight: 800;
+      color: #ffd166;
+      text-shadow: 0 0 20px rgba(255,209,102,.5);
+      margin: 8px 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .counter small { font-size: 14px; color: #aaa; font-weight: 400; display: block; }
+    .stage {
+      width: 220px;
+      height: 300px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      margin: 6px 0;
+    }
+    .bag-wrap {
+      position: relative;
+      transform-origin: 50% 0%;
+    }
+    .bag-wrap.hit { animation: swing .35s ease-out; }
+    @keyframes swing {
+      0%   { transform: rotate(0deg); }
+      25%  { transform: rotate(12deg) scale(1.04); }
+      50%  { transform: rotate(-9deg); }
+      75%  { transform: rotate(5deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    .photo {
+      position: absolute;
+      top: 95px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #fff;
+      box-shadow: 0 6px 16px rgba(0,0,0,.45);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .punch-btn {
+      font-size: 22px;
+      font-weight: 700;
+      padding: 16px 56px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff6b6b, #ff4757);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 8px 0 #c0392b, 0 12px 24px rgba(0,0,0,.4);
+      transition: transform .06s, box-shadow .06s;
+    }
+    .punch-btn:active {
+      transform: translateY(6px);
+      box-shadow: 0 2px 0 #c0392b, 0 4px 10px rgba(0,0,0,.4);
+    }
+    .tip { color: #888; font-size: 13px; margin-top: 18px; }
+
+    /* 掉落圣诞树 */
+    .tree {
+      position: fixed;
+      top: -70px;
+      pointer-events: none;
+      z-index: 5;
+      animation-name: fall;
+      animation-timing-function: linear;
+      animation-fill-mode: forwards;
+      filter: drop-shadow(0 0 6px rgba(255, 209, 102, .5));
+    }
+    @keyframes fall {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(115vh) rotate(360deg); opacity: .95; }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎄 圣诞快乐 🎄</h1>
+
+  <div class="counter">
+    <span id="count">0</span>
+    <small>已出拳次数</small>
+  </div>
+
+  <div class="stage">
+    <div class="bag-wrap" id="bag">
+      <!-- 你的照片：文件名按实际改 -->
+      <img class="photo" src="./avatar.JPG" alt="我的照片">
+
+      <svg width="150" height="260" viewBox="0 0 150 260" xmlns="http://www.w3.org/2000/svg">
+        <line x1="75" y1="0" x2="60" y2="45" stroke="#8d6e63" stroke-width="5" stroke-linecap="round"/>
+        <line x1="75" y1="0" x2="90" y2="45" stroke="#8d6e63" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="75" cy="8" rx="12" ry="6" fill="none" stroke="#b0bec5" stroke-width="4"/>
+        <defs>
+          <linearGradient id="bagGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#8e2a2a"/>
+            <stop offset="40%" stop-color="#d13b3b"/>
+            <stop offset="70%" stop-color="#e05a5a"/>
+            <stop offset="100%" stop-color="#7a1f1f"/>
+          </linearGradient>
+        </defs>
+        <rect x="35" y="45" width="80" height="190" rx="28" fill="url(#bagGrad)"/>
+        <path d="M35 75 Q75 90 115 75" stroke="#5e1717" stroke-width="4" fill="none" opacity=".6"/>
+        <path d="M35 205 Q75 220 115 205" stroke="#5e1717" stroke-width="4" fill="none" opacity=".6"/>
+        <rect x="33" y="110" width="84" height="22" fill="#2f3542" opacity=".85"/>
+        <rect x="33" y="145" width="84" height="22" fill="#2f3542" opacity=".85"/>
+        <rect x="48" y="55" width="10" height="160" rx="5" fill="#fff" opacity=".15"/>
+      </svg>
+    </div>
+  </div>
+
+  <button class="punch-btn" id="punchBtn">👊 打一拳</button>
+  <p class="tip">页面不刷新，可以一直点，次数会一直累加</p>
+
+  <script>
+    let count = 0;
+    const countEl = document.getElementById('count');
+    const bag = document.getElementById('bag');
+    const btn = document.getElementById('punchBtn');
+
+    const TREE_ICONS = ['🎄', '🎄', '🎄', '🎅', '🎁', '⭐'];
+
+    function dropTree() {
+      const tree = document.createElement('div');
+      tree.className = 'tree';
+      tree.textContent = TREE_ICONS[Math.floor(Math.random() * TREE_ICONS.length)];
+      tree.style.left = Math.random() * (window.innerWidth - 50) + 'px';
+      tree.style.fontSize = (24 + Math.random() * 22) + 'px';
+      tree.style.animationDuration = (1.8 + Math.random() * 1.2) + 's';
+      document.body.appendChild(tree);
+      setTimeout(() => tree.remove(), 3400);
+    }
+
+    btn.addEventListener('click', () => {
+      count++;
+      countEl.textContent = count;
+
+      // 沙袋晃动
+      bag.classList.remove('hit');
+      void bag.offsetWidth;
+      bag.classList.add('hit');
+
+      // 每次打拳掉落 1~2 个圣诞元素
+      const n = 1 + Math.floor(Math.random() * 2);
+      for (let i = 0; i < n; i++) {
+        setTimeout(dropTree, i * 120);
+      }
+    });
+  </script>
+</body>
+</html>.jpg" alt="我的照片">
 
       <svg width="150" height="260" viewBox="0 0 150 260" xmlns="http://www.w3.org/2000/svg">
         <line x1="75" y1="0" x2="60" y2="45" stroke="#8d6e63" stroke-width="5" stroke-linecap="round"/>
