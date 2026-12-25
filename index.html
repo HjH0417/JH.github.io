@@ -1,11 +1,45 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <title>我的第一个网站</title>
+  <meta charset="UTF-8">
+  <title>我的第一个网站</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 40px; }
+    button { font-size: 18px; padding: 10px 20px; cursor: pointer; }
+    button:disabled { cursor: not-allowed; opacity: 0.6; }
+  </style>
 </head>
 <body>
-    <h1>上线成功！</h1>
-    <p>这是我的第一个 GitHub Pages 网站。</p>
+  <h1>上线成功！</h1>
+  <p>点赞人数：<span id="count">0</span></p>
+  <button id="likeBtn">👍 点赞</button>
+
+  <script>
+    const countEl = document.getElementById('count');
+    const btn = document.getElementById('likeBtn');
+
+    const COUNT_KEY = 'like_count';
+    const LIKED_KEY = 'liked_this_site';
+
+    let count = Number(localStorage.getItem(COUNT_KEY) || 0);
+    countEl.textContent = count;
+
+    if (localStorage.getItem(LIKED_KEY)) {
+      btn.disabled = true;
+      btn.textContent = '已点赞';
+    }
+
+    btn.addEventListener('click', () => {
+      if (localStorage.getItem(LIKED_KEY)) return;
+
+      count++;
+      localStorage.setItem(COUNT_KEY, String(count));
+      localStorage.setItem(LIKED_KEY, '1');
+
+      countEl.textContent = count;
+      btn.disabled = true;
+      btn.textContent = '已点赞';
+    });
+  </script>
 </body>
 </html>
